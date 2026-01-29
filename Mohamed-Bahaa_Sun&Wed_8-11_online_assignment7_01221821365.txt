@@ -1,0 +1,52 @@
+Q1:
+db.createCollection(“books”,{validator:{ required: ["title"]}}]}})
+
+Q2:
+db.authors.insertOne({name:”Author1”,nationality:”British”})
+
+Q3:
+Db.createCollection(“logs”,{capped:true, size:1000})
+
+Q4:
+db.books.createIndex({ title: 1 })
+
+Q5:
+db.books.insertOne({title:”Book1”,author:”Ali”,year:1937,genres:[”Fantasy”,”Adventure”]})
+
+Q6:
+db.books.insertMany({title:”Book1”,author:”Ali”,year:1937,genres:[”Fantasy”,”Adventure”]},{title:”Book1”,author:”Ali”,year:1937,genres:[”Fantasy”,”Adventure”]},{title:”Book1”,author:”Ali”,year:1937,genres:[”Fantasy”,”Adventure”]})
+
+Q7:
+db.logs.insertOne({action:"borrowed"})
+
+Q8:
+db.book.updateOne({ title: "Future" },{ $set: { year: 2022 } })
+
+Q9:
+db.book.findOne({title:“Brave New World”})
+
+Q10:
+db.books.find({ year:{$lt:2010,$gt:1990}})
+
+Q11:
+db.books.find({geners:{$in:["Science Fiction"]}})
+
+Q12:
+db.books.find().sort({ year: -1 }).skip(2).limit(3)
+
+Q13:
+db.books.find({ year: { $type: "int" } })
+
+Q14:
+db.books.find({
+  genres: { $nin: ["Horror", "Science Fiction"] }
+})
+
+Q15:
+db.books.deleteMany({ year:{$lt:2000}})
+
+Q16:
+db.books.aggregate([{$match: { year: { $gt: 2000 }}},{$sort: { year: -1 }}])
+
+Q17:
+db.books.aggregate([{$match: { year: { $gt: 2000 }}},{$project: {_id: 0,title: 1,author: 1,year: 1}}])
